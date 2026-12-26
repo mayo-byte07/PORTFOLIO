@@ -110,7 +110,7 @@ body::after {
   padding: 3px;
   gap: 2px;
   position: relative;
-  left: -235px;
+  left: -325px;
 }
 
 .nav-item {
@@ -269,6 +269,20 @@ body.hover-open-enabled .nav-dropdown-wrapper:hover .dropdown-menu,
 .dropdown-left svg.solid-icon {
   fill: #1f1f1f;
   stroke: none;
+}
+
+.leetcode-icon {
+  display: block;
+  width: 16px;
+  height: 16px;
+  object-fit: contain;
+}
+
+.contact-links .leetcode-icon {
+  width: 20px;
+  height: 20px;
+  transform: translate(var(--icon-x, 0px), var(--icon-y, 0px));
+  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .dropdown-action-icon {
@@ -640,6 +654,156 @@ body.hover-open-enabled .nav-dropdown-wrapper:hover .dropdown-menu,
   margin: 72px -20px 0;
 }
 
+.contact-section {
+  margin: 90px -20px 0;
+  padding: 0 20px 30px;
+}
+
+.contact-section h2 {
+  margin: 0;
+  padding: 12px 0;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 32px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+}
+
+.contact-section h2 span,
+.contact-column p {
+  color: #999;
+}
+
+.contact-columns {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 30px;
+  padding-top: 30px;
+}
+
+.contact-column h3 {
+  margin: 0 0 14px;
+  font-size: 16px;
+  font-weight: 500;
+}
+
+.contact-column p {
+  margin: 0 0 18px;
+  font-size: 16px;
+  line-height: 1.5;
+}
+
+.contact-column p a {
+  color: var(--text-main);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.contact-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 14px;
+}
+
+.contact-links a {
+  display: inline-flex;
+  padding: 5px;
+  color: var(--text-main);
+}
+
+.contact-links svg {
+  width: 20px;
+  height: 20px;
+  transform: translate(var(--icon-x, 0px), var(--icon-y, 0px));
+  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
+}
+
+.contact-links .icon-magnetic-active svg {
+  transition: transform 100ms ease-out;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .contact-links svg {
+    transform: none;
+    transition: none;
+  }
+}
+
+.site-footer {
+  max-width: 860px;
+  margin: -120px auto 1px;
+  padding: 16px 20px;
+  color: #999;
+  font-size: 15px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+}
+
+.site-footer a {
+  color: var(--text-main);
+  text-decoration: underline dotted;
+  text-underline-offset: 3px;
+}
+
+.privacy-page {
+  line-height: 1.6;
+}
+
+.privacy-page h2 {
+  margin: 28px 0 8px;
+  font-size: 22px;
+}
+
+.privacy-page a {
+  color: var(--text-main);
+  text-underline-offset: 3px;
+}
+
+.credits-page h1 {
+  margin: 0;
+  padding: 10px 0 14px;
+  font-size: 34px;
+  font-weight: 500;
+  letter-spacing: -0.03em;
+  border-bottom: 1px solid var(--border-color);
+}
+
+.credit-row {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  min-height: 54px;
+  border-bottom: 1px solid var(--border-color);
+  font-size: 16px;
+}
+
+.credit-row a, .credit-name {
+  color: var(--text-main);
+  text-decoration: none;
+}
+
+.credit-row a:hover { text-decoration: underline; }
+.credit-row span, .credits-note { color: var(--text-main); }
+.credit-row i {
+  flex: 1;
+  min-width: 10px;
+  height: 1px;
+  background: radial-gradient(circle, #c8c8c5 0.8px, transparent 1px) 0 0 / 7px 1px;
+}
+.credits-note { font-size: 14px; margin-top: 20px; }
+
+.credits-page .contact-section {
+  margin-top: max(160px, 55vh);
+}
+
+@media (max-width: 680px) {
+  .contact-columns {
+    grid-template-columns: 1fr;
+    gap: 20px;
+  }
+}
+
 .education-section h2 {
   margin: 0 0 28px;
   padding: 0 20px 12px;
@@ -737,7 +901,7 @@ body.hover-open-enabled .nav-dropdown-wrapper:hover .dropdown-menu,
   object-fit: contain;
   image-rendering: pixelated;
   filter: grayscale(1) contrast(1.35);
-  opacity: 0.7;
+  opacity: 0.2;
 }
 
 .st-michaels-logo {
@@ -836,6 +1000,14 @@ body.hover-open-enabled .nav-dropdown-wrapper:hover .dropdown-menu,
   box-shadow: 0 4px 16px rgba(0, 0, 0, 0.06);
   z-index: 95;
   user-select: none;
+  transition: transform 300ms ease, opacity 300ms ease, visibility 300ms;
+}
+
+.radio-pill.is-hidden {
+  transform: translate(-50%, calc(100% + 28px));
+  opacity: 0;
+  visibility: hidden;
+  pointer-events: none;
 }
 
 .radio-btn {

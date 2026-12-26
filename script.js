@@ -83,6 +83,26 @@ document.querySelectorAll('.nav-item, .scroll-item, .dropdown-row').forEach(el =
   });
 })();
 
+// Magnetic movement for the contact icons.
+(function initMagneticContactIcons() {
+  document.querySelectorAll('.contact-links a').forEach(link => {
+    link.addEventListener('pointermove', event => {
+      if (event.pointerType === 'touch') return;
+      const rect = link.getBoundingClientRect();
+      const x = (event.clientX - rect.left - rect.width / 2) * 0.4;
+      const y = (event.clientY - rect.top - rect.height / 2) * 0.4;
+      link.style.setProperty('--icon-x', `${x}px`);
+      link.style.setProperty('--icon-y', `${y}px`);
+      link.classList.add('icon-magnetic-active');
+    });
+    link.addEventListener('pointerleave', () => {
+      link.classList.remove('icon-magnetic-active');
+      link.style.setProperty('--icon-x', '0px');
+      link.style.setProperty('--icon-y', '0px');
+    });
+  });
+})();
+
 // Expand earlier experience rows
 (function initExperienceExpansion() {
   const rows = document.getElementById('experience-earlier');
@@ -182,6 +202,21 @@ function updateScrollSticks() {
 
 buildScrollSticks();
 window.addEventListener('resize', buildScrollSticks);
+
+// Move the radio out of view near the final contact section.
+(function initRadioVisibility() {
+  const radio = document.querySelector('.radio-pill');
+  const contact = document.querySelector('.contact-section');
+  if (!radio || !contact) return;
+  const update = () => {
+    const hidden = contact.getBoundingClientRect().top < window.innerHeight * 0.75;
+    radio.classList.toggle('is-hidden', hidden);
+    radio.inert = hidden;
+  };
+  window.addEventListener('scroll', update, { passive: true });
+  window.addEventListener('resize', update);
+  update();
+})();
 
 function scrollToSection(index) {
   playClickSound(680);
