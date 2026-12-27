@@ -83,26 +83,6 @@ document.querySelectorAll('.nav-item, .scroll-item, .dropdown-row').forEach(el =
   });
 })();
 
-// Magnetic movement for the contact icons.
-(function initMagneticContactIcons() {
-  document.querySelectorAll('.contact-links a').forEach(link => {
-    link.addEventListener('pointermove', event => {
-      if (event.pointerType === 'touch') return;
-      const rect = link.getBoundingClientRect();
-      const x = (event.clientX - rect.left - rect.width / 2) * 0.4;
-      const y = (event.clientY - rect.top - rect.height / 2) * 0.4;
-      link.style.setProperty('--icon-x', `${x}px`);
-      link.style.setProperty('--icon-y', `${y}px`);
-      link.classList.add('icon-magnetic-active');
-    });
-    link.addEventListener('pointerleave', () => {
-      link.classList.remove('icon-magnetic-active');
-      link.style.setProperty('--icon-x', '0px');
-      link.style.setProperty('--icon-y', '0px');
-    });
-  });
-})();
-
 // Expand earlier experience rows
 (function initExperienceExpansion() {
   const rows = document.getElementById('experience-earlier');
@@ -166,20 +146,37 @@ function handleDropdownClick(event, wrapperId) {
 
 // --- 3. Scroll-Spy & Smooth Section Navigation ---
 const sections = document.querySelectorAll('.scroll-target');
-const scrollIndicator = document.getElementById('scroll-indicator');
+const scrollIndicator = document.getElementById('scroll-indicator') || document.createElement('div');
+if (!scrollIndicator.isConnected) {
+  scrollIndicator.id = 'scroll-indicator';
+  scrollIndicator.className = 'scroll-indicator';
+  document.body.appendChild(scrollIndicator);
+}
 let scrollLines = [];
 
+function scrollRange() {
+  const root = document.scrollingElement || document.documentElement;
+  return Math.max(0, root.scrollHeight - root.clientHeight);
+}
+
 function buildScrollSticks() {
-  if (!scrollIndicator) return;
-  const pageCount = Math.max(1, Math.ceil((document.documentElement.scrollHeight - window.innerHeight) / window.innerHeight) + 1);
+  const pageCount = Math.min(28, Math.max(4, Math.ceil(scrollRange() / Math.max(1, window.innerHeight)) + 1));
+  if (scrollLines.length === pageCount) {
+    updateScrollSticks();
+    return;
+  }
   scrollIndicator.innerHTML = '';
   scrollLines = [];
   for (let idx = 0; idx < pageCount; idx++) {
-    const item = document.createElement('div');
+    const item = document.createElement('button');
+    item.type = 'button';
     item.className = 'scroll-item';
     item.setAttribute('aria-label', `Scroll to page ${idx + 1}`);
     item.innerHTML = `<div class="scroll-line"></div><span class="scroll-label">Page ${idx + 1}</span>`;
-    item.addEventListener('click', () => window.scrollTo({ top: idx * window.innerHeight, behavior: 'smooth' }));
+    item.addEventListener('click', () => window.scrollTo({
+      top: (idx / (pageCount - 1)) * scrollRange(),
+      behavior: window.matchMedia('(prefers-reduced-motion: reduce)').matches ? 'instant' : 'smooth'
+    }));
     scrollIndicator.appendChild(item);
     scrollLines.push(item.firstElementChild);
   }
@@ -187,21 +184,23 @@ function buildScrollSticks() {
 }
 
 function updateScrollSticks() {
-  const pageHeight = Math.max(1, window.innerHeight);
-  const pageIndex = Math.min(scrollLines.length - 1, Math.floor(window.scrollY / pageHeight));
-  const progress = Math.min(1, Math.max(0, (window.scrollY - pageIndex * pageHeight) / pageHeight));
+  const range = scrollRange();
+  const fraction = range ? Math.min(1, Math.max(0, window.scrollY / range)) : 0;
+  const filled = fraction * scrollLines.length;
   scrollLines.forEach((line, idx) => {
-    line.classList.toggle('active', idx < pageIndex || (idx === pageIndex && progress >= 1));
-    line.style.background = idx < pageIndex
-      ? 'var(--accent-red)'
-      : idx === pageIndex
-        ? `linear-gradient(to right, var(--accent-red) ${progress * 100}%, #c8c8c8 ${progress * 100}%)`
-        : '#c8c8c8';
+    const amount = Math.min(1, Math.max(0, filled - idx));
+    line.classList.toggle('active', amount === 1);
+    line.style.background = `linear-gradient(to right, var(--accent-red) ${amount * 100}%, #c8c8c8 ${amount * 100}%)`;
   });
 }
 
 buildScrollSticks();
 window.addEventListener('resize', buildScrollSticks);
+window.addEventListener('load', buildScrollSticks);
+if ('ResizeObserver' in window) {
+  const scrollSizeObserver = new ResizeObserver(buildScrollSticks);
+  scrollSizeObserver.observe(document.body);
+}
 
 // Move the radio out of view near the final contact section.
 (function initRadioVisibility() {

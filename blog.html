@@ -233,7 +233,25 @@
     </div>
     <h1 id="blog-heading">Articles</h1>
     <!-- Add posts here using .blog-entry with data-kind="articles", "series", or "thoughts". -->
-    <div class="blog-list" aria-labelledby="blog-heading"></div>
+    <div class="blog-list" aria-labelledby="blog-heading">
+      <article class="blog-entry" data-kind="articles" id="connlink">
+        <a class="blog-preview-trigger" href="connlink.html" aria-label="Read ConnLink article">
+          <img class="blog-thumbnail" src="assets/images/connlink-pixel-preview.png" alt="">
+          <img class="blog-preview-image" src="assets/images/connlink-preview.png" alt="">
+          <canvas aria-hidden="true"></canvas>
+        </a>
+        <h2><a class="blog-title-link" href="connlink.html">ConnLink: Building Link-in-Bio Platform</a></h2>
+        <span class="blog-leader" aria-hidden="true"></span>
+        <time class="blog-status" datetime="2026-09-24">Sept 24, 2026</time>
+        <button class="blog-share" type="button" aria-label="Share ConnLink article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg></button>
+      </article>
+      <article class="blog-entry" data-kind="series" hidden>
+        <img class="blog-thumbnail" src="assets/images/connlink-pixel-preview.png" alt="">
+        <h2><a class="blog-title-link" href="open-source-projects.html">Building Open Source Projects</a></h2>
+        <span class="blog-leader" aria-hidden="true"></span>
+        <span class="blog-status">1 article</span>
+      </article>
+    </div>
     <p class="blog-empty">No articles yet.</p>
       <section class="contact-section" aria-labelledby="contact-heading">
         <h2 id="contact-heading">Or be More Traditional <span>(&amp; Boring)</span></h2>
@@ -268,13 +286,13 @@
   <footer class="site-footer">
     <div><span>Piyush Singh © 2026</span> <span aria-hidden="true">/</span>
     <a href="privacy.html">Privacy</a> <span aria-hidden="true">👀</span></div>
-    <span class="footer-signoff">फिर मिलेंगे 🇮🇳</span>
+    <span class="footer-signoff">फिर मिलेंगे <span class="footer-language">हिन्दी</span></span>
   </footer>
   <div class="resume-peek-sheet" id="resume-peek-sheet">
     <div class="resume-paper">
       <h2 class="resume-paper-name">Piyush Singh</h2>
       <div class="resume-paper-contact">
-        Software Development Engineer (SDE) Intern | Full-Stack Developer | <span class="resume-underline">piyushsinghh.in</span> | <span class="resume-underline">piyushsinghdhanwal@gmail.com</span>
+        Software Development Engineer (SDE) Intern | Full-Stack Developer | <a class="resume-underline" href="https://mayoportfolio.vercel.app">mayoportfolio.vercel.app</a> | <span class="resume-underline">piyushsinghdhanwal@gmail.com</span>
       </div>
 
       <!-- Education Section -->

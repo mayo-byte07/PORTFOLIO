@@ -281,8 +281,6 @@ body.hover-open-enabled .nav-dropdown-wrapper:hover .dropdown-menu,
 .contact-links .leetcode-icon {
   width: 20px;
   height: 20px;
-  transform: translate(var(--icon-x, 0px), var(--icon-y, 0px));
-  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
 .dropdown-action-icon {
@@ -358,6 +356,9 @@ body.hover-open-enabled .nav-dropdown-wrapper:hover .dropdown-menu,
   display: flex;
   align-items: center;
   height: 7px;
+  padding: 0;
+  border: 0;
+  background: none;
   cursor: pointer;
 }
 
@@ -713,19 +714,12 @@ body.hover-open-enabled .nav-dropdown-wrapper:hover .dropdown-menu,
 .contact-links svg {
   width: 20px;
   height: 20px;
-  transform: translate(var(--icon-x, 0px), var(--icon-y, 0px));
-  transition: transform 350ms cubic-bezier(0.34, 1.56, 0.64, 1);
 }
 
-.contact-links .icon-magnetic-active svg {
-  transition: transform 100ms ease-out;
-}
-
-@media (prefers-reduced-motion: reduce) {
-  .contact-links svg {
-    transform: none;
-    transition: none;
-  }
+.footer-language {
+  font-size: 0.65em;
+  vertical-align: sub;
+  line-height: 0;
 }
 
 .site-footer {
