@@ -1,0 +1,469 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>AASHRAY: Building an Intelligent Habitat Safety &amp; Relocation Platform — And Winning 1st Position at the Hackathon | Piyush Singh</title>
+  <meta name="description" content="How we built AASHRAY, a habitat safety and relocation intelligence platform for disaster planning, and won first place at a hackathon.">
+  <link rel="icon" href="../assets/images/pfp.png" type="image/png">
+  <link rel="stylesheet" href="../styles/style.css?v=footer2">
+  <link rel="stylesheet" href="../styles/page-peel.css?v=3">
+  <link rel="stylesheet" href="../styles/article.css?v=2">
+</head>
+<body class="hover-open-enabled">
+  <!-- Top Alert Banner -->
+  <div class="alert-banner" onclick="location.href='../index.html#contact-heading'">
+    Hackathon organizer? I'd love to judge!
+  </div>
+
+  <!-- Header & Centered Navigation Bar -->
+  <header class="header-container">
+    <div style="width: 70px;"></div>
+
+    <nav class="navbar">
+      <a href="../index.html#top" class="nav-item" data-key="h">
+        Home <kbd class="nav-key">h</kbd>
+      </a>
+      <a href="blog.html" class="nav-item active" data-key="b">
+        Blog <kbd class="nav-key">b</kbd>
+      </a>
+      <a href="../documents/Piyush Singh Resume SDE.pdf" target="_blank" class="nav-item" id="resume-nav-item" data-key="r">
+        Résumé <kbd class="nav-key">r</kbd>
+      </a>
+
+      <div class="nav-divider"></div>
+
+      <!-- Socials with Hover Dropdown -->
+      <div class="nav-dropdown-wrapper" id="socials-dropdown">
+        <a href="#socials" class="nav-item" data-key="s" onclick="handleDropdownClick(event, 'socials-dropdown')">
+          Socials <kbd class="nav-key">s</kbd>
+        </a>
+
+        <div class="dropdown-menu socials-menu">
+          <a href="https://forms.gle/fPfzvQBY84WnVM338" target="_blank" rel="noopener noreferrer" class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 2v20l2-1 2 1 2-1 2 1 2-1 2 1 2-1 2 1V2l-2 1-2-1-2 1-2-1-2 1-2-1-2 1Z"></path>
+                <line x1="8" y1="8" x2="16" y2="8"></line>
+                <line x1="8" y1="12" x2="16" y2="12"></line>
+                <line x1="8" y1="16" x2="12" y2="16"></line>
+              </svg>
+              <span>Contact Form</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <div class="dropdown-row" onclick="copyEmail()">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="16" x="2" y="4" rx="2"></rect>
+                <path d="m22 7-8.97 5.7a1.94 1.94 0 0 1-2.06 0L2 7"></path>
+              </svg>
+              <span id="email-text">Email</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <rect width="13" height="13" x="9" y="9" rx="2" ry="2"></rect>
+              <path d="M5 15H4a2 2 0 0 1-2-2V4a2 2 0 0 1 2-2h9a2 2 0 0 1 2 2v1"></path>
+            </svg>
+          </div>
+
+          <a href="https://www.linkedin.com/in/mayeonng" target="_blank" class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M16 8a6 6 0 0 1 6 6v7h-4v-7a2 2 0 0 0-2-2 2 2 0 0 0-2 2v7h-4v-7a6 6 0 0 1 6-6z"></path>
+                <rect width="4" height="12" x="2" y="9"></rect>
+                <circle cx="4" cy="4" r="2"></circle>
+              </svg>
+              <span>LinkedIn</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a href="https://github.com/mayo-byte07" target="_blank" class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M15 22v-4a4.8 4.8 0 0 0-1-3.5c3 0 6-2 6-5.5.08-1.25-.27-2.48-1-3.5.28-1.15.28-2.35 0-3.5 0 0-1 0-3 1.5-2.64-.5-5.36-.5-8 0C6 2 5 2 5 2c-.3 1.15-.3 2.35 0 3.5A5.403 5.403 0 0 0 4 9c0 3.5 3 5.5 6 5.5-.39.49-.68 1.05-.85 1.65-.17.6-.22 1.23-.15 1.85v4"></path>
+                <path d="M9 18c-4.51 2-5-2-7-2"></path>
+              </svg>
+              <span>GitHub</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a href="https://x.com/mayocodes" target="_blank" class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M22 4s-.7 2.1-2 3.4c1.6 10-9.4 17.3-18 11.6 2.2.1 4.4-.6 6-2C3 15.5.5 9.6 3 5c2.2 2.6 5.6 4.1 9 4-.9-4.2 4-6.6 7-3.8 1.1 0 3-1.2 3-1.2z"></path>
+              </svg>
+              <span>X</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a href="https://www.instagram.com/mayocodes.py" target="_blank" class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <rect width="20" height="20" x="2" y="2" rx="5" ry="5"></rect>
+                <path d="M16 11.37A4 4 0 1 1 12.63 8 4 4 0 0 1 16 11.37z"></path>
+                <line x1="17.5" x2="17.51" y1="6.5" y2="6.5"></line>
+              </svg>
+              <span>Instagram</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a href="https://leetcode.com/u/mayocreates" target="_blank" class="dropdown-row">
+            <div class="dropdown-left">
+              <img class="leetcode-icon" src="../assets/images/leetcode-mono-trimmed.png" alt="">
+              <span>LeetCode</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+
+          <a href="https://stackoverflow.com/users/33165888/piyush-singh" target="_blank" rel="noopener noreferrer" class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M5 16v5h15v-5M8 17h9M8 13l9 2M10 9l8 4M13 5l6 6M17 2l4 7"></path>
+              </svg>
+              <span>Stack Overflow</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+      <!-- Misc. with Hover Dropdown -->
+      <div class="nav-dropdown-wrapper" id="misc-dropdown">
+        <a href="../index.html#sec-14" class="nav-item" data-key="m" onclick="handleDropdownClick(event, 'misc-dropdown')">
+          Misc. <kbd class="nav-key">m</kbd>
+        </a>
+
+        <div class="dropdown-menu">
+          <div class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M4 4l7.07 17 2.51-7.39L21 11.07z"></path>
+              </svg>
+              <span>Show Live Cursors</span>
+            </div>
+            <div class="dropdown-right">
+              <span class="toggle-label">On</span>
+              <div class="toggle-switch" onclick="toggleFeature(this, 'cursors')"></div>
+            </div>
+          </div>
+
+          <div class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <path d="M12 3l2.5 6.5L21 12l-6.5 2.5L12 21l-2.5-6.5L3 12l6.5-2.5z"></path>
+              </svg>
+              <span>Open on Hover</span>
+            </div>
+            <div class="dropdown-right">
+              <span class="toggle-label">On</span>
+              <div class="toggle-switch" onclick="toggleFeature(this, 'hover')"></div>
+            </div>
+          </div>
+
+          <div class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"></polygon>
+                <path d="M15.54 8.46a5 5 0 0 1 0 7.07"></path>
+                <path d="M19.07 4.93a10 10 0 0 1 0 14.14"></path>
+              </svg>
+              <span>Sound Effects</span>
+            </div>
+            <div class="dropdown-right">
+              <span class="toggle-label">On</span>
+              <div class="toggle-switch" onclick="toggleFeature(this, 'sound')"></div>
+            </div>
+          </div>
+
+          <a href="credits.html" class="dropdown-row">
+            <div class="dropdown-left">
+              <svg viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+                <circle cx="12" cy="12" r="10"></circle>
+                <line x1="12" y1="16" x2="12" y2="12"></line>
+                <line x1="12" y1="8" x2="12.01" y2="8"></line>
+              </svg>
+              <span>Credits</span>
+            </div>
+            <svg class="dropdown-action-icon" viewBox="0 0 24 24" stroke-linecap="round" stroke-linejoin="round">
+              <line x1="5" y1="12" x2="19" y2="12"></line>
+              <polyline points="12 5 19 12 12 19"></polyline>
+            </svg>
+          </a>
+        </div>
+      </div>
+
+    </nav>
+
+  </header>
+
+
+  <main class="main-container article-page">
+    <article data-published="2026-11-03">
+      <div class="article-tools">
+        <nav aria-label="Blog breadcrumb"><a href="blog.html">Articles</a> <span>/</span> <span>AASHRAY</span></nav>
+        <button class="article-share" type="button" aria-label="Share article"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" stroke-linecap="round" stroke-linejoin="round"><path d="M12 16V3m-5 5 5-5 5 5M5 13v7h14v-7"/></svg></button>
+      </div>
+      <h1>AASHRAY: Building an Intelligent Habitat Safety &amp; Relocation Platform — And Winning 1st Position at the Hackathon</h1>
+      <div class="article-meta">
+        <div class="article-meta-line"><span class="article-date">Nov 3, 2026</span><span class="article-separator">·</span><span><strong class="article-read-time">—</strong> min read</span><span class="article-separator">·</span><span><strong class="article-word-count">—</strong> words</span></div>
+      </div>
+      <div class="article-tags">#<span class="tag-word">disaster-management</span>, #<span class="tag-word">geospatial</span>, #<span class="tag-word">relocation-planning</span>, #<span class="tag-word">hackathon</span></div>
+      <figure class="article-hero">
+        <img src="../assets/images/aashray-preview.png" alt="AASHRAY habitat safety and relocation intelligence landing page">
+      </figure>
+      <div class="article-body">
+<h2 id="prelude">Prelude</h2>
+<p><strong>From a problem statement to an award-winning disaster management prototype.</strong></p>
+<p>Some projects begin with an idea. Others begin with a problem that deserves a meaningful solution.</p>
+<p>AASHRAY was built around one such challenge: how can we help identify vulnerable settlements, understand disaster-related risks, and make better-informed relocation decisions when communities are threatened by natural hazards?</p>
+<p>I worked on <strong>AASHRAY — Habitat Safety &amp; Relocation Intelligence</strong>, a disaster-management decision-support platform designed to bring settlement risk analysis, geospatial visualization, shelter assessment, and relocation planning into one unified interface.</p>
+<p>What started as a hackathon challenge eventually became a project that secured <strong>1st Position</strong> at the hackathon.</p>
+<h3 id="table-of-contents">Table of contents</h3>
+<ul>
+<li><a href="#the-problem-disaster-management-needs-better-decision-support">🚨 The problem</a></li>
+<li><a href="#our-solution-introducing-aashray">🏡 Introducing AASHRAY</a></li>
+<li><a href="#how-we-built-it">🛠️ How we built it</a></li>
+<li><a href="#the-hackathon-experience-from-building-to-winning">🏆 The hackathon experience</a></li>
+<li><a href="#challenges-and-key-learnings">🧠 Challenges and key learnings</a></li>
+<li><a href="#current-scope-and-future-possibilities">🔭 Current scope and future possibilities</a></li>
+<li><a href="#final-thoughts">💭 Final thoughts</a></li>
+</ul>
+<h2 id="the-problem-disaster-management-needs-better-decision-support">The Problem: Disaster Management Needs Better Decision Support</h2>
+<p>Natural disasters such as floods and landslides can put entire communities at risk. Responding effectively requires more than identifying affected areas. Decision-makers also need to understand which settlements should receive priority, where potential relocation sites exist, and whether those sites can accommodate displaced populations.</p>
+<p>However, these decisions often involve fragmented information and multiple considerations.</p>
+<p>We wanted to explore how technology could bring these elements together through a single, accessible decision-support platform.</p>
+<h2 id="our-solution-introducing-aashray">Our Solution: Introducing AASHRAY</h2>
+<p>AASHRAY is a web-based Habitat Safety and Relocation Intelligence platform designed to support disaster-risk assessment and relocation planning.</p>
+<p>Instead of treating disaster mapping, settlement assessment, and shelter planning as separate workflows, AASHRAY connects them through dedicated workspaces.</p>
+<p>The platform includes:</p>
+<ul>
+<li><strong>Dashboard:</strong> An overview of risk indicators, settlement information, capacity summaries, and priority snapshots.</li>
+<li><strong>Risk Analysis:</strong> Assessments that rank settlements according to illustrative hazard-related risk factors.</li>
+<li><strong>Interactive Map:</strong> A geospatial interface with satellite-style and street-map views, settlement markers, and hazard-layer controls.</li>
+<li><strong>Settlement Management:</strong> Searchable and filterable settlement records with risk-related information.</li>
+<li><strong>Relocation Planner:</strong> A capacity-constrained allocation system that distributes relocation demand across eligible candidate sites.</li>
+<li><strong>Shelter Assessment:</strong> Screening of candidate relocation sites using capacity and resource-related checks.</li>
+<li><strong>AI Copilot:</strong> A rule-based assistant that answers questions using the available sample records.</li>
+<li><strong>Reports:</strong> Structured JSON reports generated from assessments and relocation plans.</li>
+<li><strong>Data Sources:</strong> A workspace for monitoring configured data-provider status.</li>
+<li><strong>Settings:</strong> Application preferences and configuration.</li>
+</ul>
+<h2 id="how-we-built-it">How We Built It</h2>
+<p>One of our main goals was to move beyond a static dashboard and create a prototype with separate, functional workspaces.</p>
+<p>The application follows a frontend-and-API architecture.</p>
+<h3 id="1-frontend-and-user-experience">1. Frontend and User Experience</h3>
+<p>We developed a responsive interface with a dedicated page for every major section. Each workspace has its own hash-based route, allowing users to navigate between views while preserving navigation through browser refresh and back/forward controls.</p>
+<p>The interactive map plays an important role in the application. Users can explore settlement markers, candidate relocation sites, and different hazard layers through a unified visualization.</p>
+<h3 id="2-backend-and-api-architecture">2. Backend and API Architecture</h3>
+<p>We implemented an API layer to handle settlement information, risk assessments, candidate-site data, relocation planning, screening, and report generation.</p>
+<p>Some of the core API operations include:</p>
+<ul>
+<li><code>GET /api/v1/settlements</code> — Retrieve and filter settlement records.</li>
+<li><code>POST /api/v1/assessments/run</code> — Generate a risk assessment.</li>
+<li><code>GET /api/v1/sites</code> — Retrieve candidate relocation sites.</li>
+<li><code>POST /api/v1/relocations/plan</code> — Generate a capacity-constrained relocation plan.</li>
+<li><code>POST /api/v1/sites/:id/assess</code> — Screen a candidate site.</li>
+<li><code>POST /api/v1/copilot/query</code> — Query the rule-based assistant.</li>
+<li><code>POST /api/v1/reports/generate</code> — Generate structured reports.</li>
+</ul>
+<p>The relocation engine uses an important capacity constraint:</p>
+<p><strong>Effective Capacity = Minimum of Land, Housing, Water, and Sanitation Capacity</strong></p>
+<p>This prevents the planner from considering only the number of available houses while overlooking other essential resources.</p>
+<p>It also tracks remaining capacity and unallocated demand, making the planning output more informative.</p>
+<h3 id="3-database-and-authentication">3. Database and Authentication</h3>
+<p>The expanded version includes Supabase integration for authentication and user-scoped persistence.</p>
+<p>The database schema includes profiles, assessments, relocation plans, and reports. Row Level Security policies are designed to ensure users can access only their own application records.</p>
+<p>We also kept sensitive credentials on the server side rather than exposing them through frontend environment variables.</p>
+<h3 id="4-technology-stack">4. Technology Stack</h3>
+<p>The project combines modern web development technologies:</p>
+<ul>
+<li><strong>Frontend:</strong> React, TypeScript, Vite</li>
+<li><strong>Styling:</strong> Tailwind CSS</li>
+<li><strong>Backend:</strong> Node.js and Express</li>
+<li><strong>Database and Authentication:</strong> Supabase and PostgreSQL</li>
+<li><strong>Mapping:</strong> Interactive online basemaps and geospatial visualization</li>
+<li><strong>API Design:</strong> RESTful endpoints</li>
+<li><strong>Additional Capabilities:</strong> Report generation, rule-based assistance, and data-provider adapters</li>
+</ul>
+<h2 id="the-hackathon-experience-from-building-to-winning">The Hackathon Experience: From Building to Winning</h2>
+<p>A hackathon is not just about writing code. It is about understanding a problem, making architectural decisions, coordinating implementation, and turning an idea into something that can be demonstrated.</p>
+<p>AASHRAY challenged us to think about disaster management from a broader perspective.</p>
+<p>We focused on making the platform easy to navigate, connecting its different workspaces, and demonstrating how risk assessment and relocation planning could work together.</p>
+<p>Every feature had a purpose: the map helped visualize the scenario, settlement assessment helped prioritize attention, and the relocation planner demonstrated how capacity constraints could influence planning decisions.</p>
+<p>Eventually, our work was recognized, and <strong>we secured 1st Position in the hackathon!</strong></p>
+<p>That achievement made the experience even more memorable. It was rewarding to see an idea developed under hackathon constraints turn into a project that could communicate a meaningful technical solution.</p>
+<h2 id="challenges-and-key-learnings">Challenges and Key Learnings</h2>
+<p>Building AASHRAY helped me understand several important aspects of engineering:</p>
+<p><strong>System architecture:</strong> Designing multiple workspaces and connecting them through a coherent API structure.</p>
+<p><strong>Geospatial visualization:</strong> Presenting location-based information in a way that makes complex scenarios easier to understand.</p>
+<p><strong>Backend logic:</strong> Working with assessment workflows, resource constraints, allocation logic, and structured API responses.</p>
+<p><strong>Data security:</strong> Understanding authentication, database permissions, and Row Level Security.</p>
+<p><strong>Product thinking:</strong> Designing features around a real-world problem rather than simply building interfaces.</p>
+<p>Most importantly, this experience reinforced the importance of communicating technical limitations honestly.</p>
+<h2 id="current-scope-and-future-possibilities">Current Scope and Future Possibilities</h2>
+<p>AASHRAY is a hackathon MVP and decision-support prototype, not a production-ready disaster prediction or emergency response system.</p>
+<p>Its settlement and candidate-site records are illustrative demo data. Official government hazard feeds and verified shelter inventories are not currently connected. The Copilot is rule-based rather than a connected generative AI service, and the map markers do not represent officially verified hazard boundaries.</p>
+<p>There is significant potential to take the project further through:</p>
+<ul>
+<li>Integration with verified government disaster and weather data.</li>
+<li>Real geospatial datasets and PostGIS-based spatial analysis.</li>
+<li>More advanced flood and landslide risk models.</li>
+<li>Verified shelter inventory and infrastructure information.</li>
+<li>Improved optimization algorithms for relocation planning.</li>
+<li>More comprehensive audit trails and administrative access controls.</li>
+</ul>
+<p>The long-term vision is to evolve AASHRAY into a more reliable and data-driven platform for supporting disaster preparedness and relocation decisions.</p>
+<h2 id="final-thoughts">Final Thoughts</h2>
+<p>AASHRAY was more than another hackathon submission for me. It was an opportunity to approach a real-world challenge through software engineering, build a complete working prototype, and understand how different technologies can come together to create something meaningful.</p>
+<p>Winning <strong>1st Position</strong> made the experience special, but the biggest takeaway was the process of turning a complex problem into a structured technical solution.</p>
+<p>I am proud of what we built, what we learned, and the recognition we earned along the way.</p>
+<p><strong>Build with purpose. Solve real problems. Keep learning.</strong></p>
+<h2 id="project-links">Project Links</h2>
+<ul>
+<li><a href="https://buildathon-2-k26.vercel.app">Live AASHRAY app</a></li>
+<li><a href="https://github.com/mayo-byte07/BUILDATHON-2K26">Main repository</a></li>
+<li><a href="https://github.com/mayo-byte07/AashrayV2">Earlier project version</a></li>
+<li><a href="https://mayoportfolio.vercel.app">Portfolio</a></li>
+</ul>
+<p>Both repositories represent the same AASHRAY project and its development iterations.</p>
+<p><a href="blog.html">← Back to articles</a></p>
+      </div>
+    </article>
+  </main>
+<section class="contact-section" aria-labelledby="contact-heading">
+        <h2 id="contact-heading">Or be More Traditional <span>(&amp; Boring)</span></h2>
+        <div class="contact-columns">
+          <div class="contact-column">
+            <h3>Recruiters</h3>
+            <p>Open to connecting about software engineering opportunities.</p>
+            <div class="contact-links">
+              <a href="mailto:piyushsinghdhanwal@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+              <a href="https://www.linkedin.com/in/mayeonng" aria-label="LinkedIn"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="9" width="4" height="12"/><circle cx="5" cy="5" r="2"/><path d="M11 21V9h4v2c2-4 6-2 6 2v8h-4v-7c0-2-2-2-2 0v7z"/></svg></a>
+            </div>
+          </div>
+          <div class="contact-column">
+            <h3>Builders</h3>
+            <p>Explore my projects on <a href="https://github.com/mayo-byte07">GitHub</a> or reach out to build something together.</p>
+            <div class="contact-links">
+              <a href="https://leetcode.com/u/mayocreates" aria-label="LeetCode"><img class="leetcode-icon" src="../assets/images/leetcode-mono-trimmed.png" alt=""></a>
+              <a href="https://github.com/mayo-byte07" aria-label="GitHub"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><path d="M9 21v-4c-4 1-5-2-6-3m12 7v-4c0-1-.3-2-1-2 4-.5 7-2 7-7a6 6 0 0 0-2-4c0-2 0-3-1-4-2 0-4 2-4 2a12 12 0 0 0-4 0S8 1 6 1c-1 2-1 3 0 4a6 6 0 0 0-2 4c0 5 3 6 7 7-1 1-1 2-1 3v2"/></svg></a>
+              <a href="mailto:piyushsinghdhanwal@gmail.com" aria-label="Email"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="2"/><path d="m3 7 9 6 9-6"/></svg></a>
+            </div>
+          </div>
+          <div class="contact-column">
+            <h3>Others</h3>
+            <p>Let's chat and keep in touch.</p>
+            <div class="contact-links">
+              <a href="https://www.instagram.com/mayocodes.py" aria-label="Instagram"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="3" width="18" height="18" rx="5"/><circle cx="12" cy="12" r="4"/><circle cx="17.5" cy="6.5" r="1"/></svg></a>
+            </div>
+          </div>
+        </div>
+      </section>
+  <footer class="site-footer">
+    <div><span>Piyush Singh © 2026</span> <span aria-hidden="true">/</span>
+    <a href="privacy.html">Privacy</a> <span aria-hidden="true">👀</span></div>
+    <span class="footer-signoff">फिर मिलेंगे <span class="footer-language">हिन्दी</span></span>
+  </footer>
+
+  <!-- Peeking Resume Sheet from Bottom (Triggered on Résumé Hover) -->
+
+  <div class="resume-peek-sheet" id="resume-peek-sheet">
+    <div class="resume-paper">
+      <h2 class="resume-paper-name">Piyush Singh</h2>
+      <div class="resume-paper-contact">
+        Software Development Engineer (SDE) Intern | Full-Stack Developer | <a class="resume-underline" href="https://mayoportfolio.vercel.app">mayoportfolio.vercel.app</a> | <span class="resume-underline">piyushsinghdhanwal@gmail.com</span>
+      </div>
+
+      <!-- Education Section -->
+      <div class="resume-section-heading">Education</div>
+      <div class="resume-entry">
+        <div class="resume-entry-line">
+          <span><strong>Quantum University</strong> | <em>B.Tech in Computer Software Engineering (CSE)</em> | <em>Roorkee, Uttarakhand</em></span>
+          <span>Aug. 2024 – Present</span>
+        </div>
+      </div>
+
+      <!-- Experience Section -->
+      <div class="resume-section-heading">Experience</div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-line">
+          <strong>Founder &amp; Lead Developer</strong>
+          <span>Apr. 2026 – Present</span>
+        </div>
+        <div class="resume-entry-subline">
+          <span>ConnLink | <em>React, Node.js, JavaScript, CSS, REST APIs</em></span>
+          <span>Delhi, India (Hybrid)</span>
+        </div>
+        <ul class="resume-entry-bullets">
+          <li>Designed, developed, and shipped Conn, a full-stack SaaS link-in-bio platform positioned as a premium alternative to Linktree.</li>
+          <li>Grew the open-source repository to 15+ GitHub stars and 84 forks by maintaining a clean, well-documented codebase.</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-line">
+          <strong>Project Admin &amp; ML Contributor</strong>
+          <span>May 2026 – Present</span>
+        </div>
+        <div class="resume-entry-subline">
+          <span>GirlScript Summer of Code (GSSoC 2026) &amp; Google Summer of Code (GSoC 2026) | <em>Python, Git, CI/CD, NLP</em></span>
+          <span>Remote</span>
+        </div>
+        <ul class="resume-entry-bullets">
+          <li>Performed code review on 70+ pull requests, resolving merge conflicts and mentoring open-source contributors.</li>
+          <li>Engineered data preprocessing pipelines and trained machine learning models for predictive analysis and NLP.</li>
+        </ul>
+      </div>
+
+      <div class="resume-entry">
+        <div class="resume-entry-line">
+          <strong>Data Science Intern / Web Developer</strong>
+          <span>2025 – Present</span>
+        </div>
+        <div class="resume-entry-subline">
+          <span>Samatrix Consulting Pvt. Ltd. &amp; UtsavAI | <em>Python, Pandas, NumPy, JavaScript, React</em></span>
+          <span>Remote / Roorkee, India</span>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <!-- Floating Bottom Radio Control -->
+  <div class="radio-pill">
+    <button class="radio-btn" onclick="playClickSound()">◄</button>
+    <span id="radio-label" onclick="toggleRadio()" style="cursor:pointer;">Radio ▶</span>
+    <button class="radio-btn" onclick="playClickSound()">►</button>
+  </div>
+
+  <script src="../scripts/script.js?v=4"></script>
+  <script src="../scripts/page-peel.js?v=4"></script>
+  <script src="../scripts/article.js"></script>
+</body>
+</html>

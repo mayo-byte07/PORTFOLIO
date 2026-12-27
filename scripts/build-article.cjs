@@ -1,7 +1,9 @@
 const fs = require('fs');
 const path = require('path');
 const root = path.join(__dirname, '..');
-const source = fs.readFileSync(path.join(root, 'content', 'building-connlink.md'), 'utf8');
+const sourceName = process.argv[2] || 'building-connlink.md';
+const pageName = process.argv[3] || 'connlink.html';
+const source = fs.readFileSync(path.join(root, 'content', sourceName), 'utf8');
 const body = source.replace(/^---[\s\S]*?---\s*/, '');
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function inline(s) {
@@ -56,7 +58,7 @@ for (let i = 0; i < lines.length; i++) {
   }
 }
 flush(); closeList();
-const pagePath = path.join(root, 'pages', 'connlink.html');
+const pagePath = path.join(root, 'pages', pageName);
 const page = fs.readFileSync(pagePath, 'utf8');
 const start = page.indexOf('<div class="article-body">');
 const end = page.indexOf('</div>', start) + 6;
