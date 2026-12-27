@@ -1,18 +1,23 @@
 # Piyush Singh — Portfolio
 
-Personal portfolio website for Piyush Singh. It presents profile highlights, experience, statistics, education, and a résumé preview.
+Personal portfolio website for Piyush Singh. It presents profile highlights, experience, statistics, education, selected projects, and writing.
 
 ## Run locally
 
-This is a static HTML, CSS, and JavaScript site. Open `index.html` in a browser, or serve the project directory with a local static web server. No build step or dependency installation is required.
+This is a static HTML, CSS, and JavaScript site with no build or dependency installation required. Serve the project root with a local static web server and open `index.html`.
 
-## Project files
+## Project structure
 
-- `index.html` — page content and structure
-- `style.css` — layout, typography, and visual styling
-- `script.js` — navigation, scrolling, interactions, and audio effects
-- `assets/images/` — profile, education, flag, and logo images
-- `Piyush Singh Resume SDE.pdf` — résumé document
+- `index.html` — homepage and site entry point
+- `pages/` — blog, article, series, privacy, and credits pages
+- `styles/` — shared site styles and page-specific CSS
+- `scripts/` — browser interactions and the ConnLink article renderer
+- `content/` — editable Markdown article sources
+- `assets/images/` — profile, project, education, flag, and logo images
+- `documents/` — résumé PDF
+- `LICENSE` and `vercel.json` — licensing and deployment configuration
+
+Page links use paths relative to their folders. The homepage links into `pages/`; pages link to sibling pages and use `../` for shared styles, scripts, assets, and documents.
 
 ## Images and other assets
 

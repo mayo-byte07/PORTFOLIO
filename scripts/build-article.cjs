@@ -1,5 +1,7 @@
 const fs = require('fs');
-const source = fs.readFileSync('content/building-connlink.md', 'utf8');
+const path = require('path');
+const root = path.join(__dirname, '..');
+const source = fs.readFileSync(path.join(root, 'content', 'building-connlink.md'), 'utf8');
 const body = source.replace(/^---[\s\S]*?---\s*/, '');
 const escape = s => s.replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;');
 function inline(s) {
@@ -54,9 +56,10 @@ for (let i = 0; i < lines.length; i++) {
   }
 }
 flush(); closeList();
-const page = fs.readFileSync('connlink.html', 'utf8');
+const pagePath = path.join(root, 'pages', 'connlink.html');
+const page = fs.readFileSync(pagePath, 'utf8');
 const start = page.indexOf('<div class="article-body">');
 const end = page.indexOf('</div>', start) + 6;
 if (start < 0 || end < 6) throw Error('Article body not found');
-fs.writeFileSync('connlink.html', page.slice(0, start) + '<div class="article-body">\n' + html +
+fs.writeFileSync(pagePath, page.slice(0, start) + '<div class="article-body">\n' + html +
   '<p><a href="blog.html">← Back to articles</a></p>\n      </div>' + page.slice(end));
