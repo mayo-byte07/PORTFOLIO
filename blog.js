@@ -24,6 +24,8 @@
   tabs.forEach(tab => tab.addEventListener('click', () => { kind = tab.dataset.kind; update(); }));
   search.addEventListener('input', update);
   document.querySelectorAll('.blog-preview-trigger').forEach(trigger => {
+    const entry = trigger.closest('.blog-entry');
+    const title = entry && entry.querySelector('.blog-title-link');
     const image = trigger.querySelector('.blog-preview-image');
     const canvas = trigger.querySelector('canvas');
     const ctx = canvas.getContext('2d');
@@ -68,10 +70,14 @@
       last = performance.now();
       frame = requestAnimationFrame(step);
     }
-    trigger.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') animate(1); });
-    trigger.addEventListener('pointerleave', () => { if (!pinned) animate(0); });
+    entry.addEventListener('pointerenter', e => { if (e.pointerType !== 'touch') animate(1); });
+    entry.addEventListener('pointerleave', e => { if (e.pointerType !== 'touch' && !pinned) animate(0); });
     trigger.addEventListener('focus', () => { if (trigger.matches(':focus-visible')) animate(1); });
-    trigger.addEventListener('blur', () => { pinned = false; animate(0); });
+    trigger.addEventListener('blur', () => { pinned = false; if (!entry.matches(':hover')) animate(0); });
+    if (title) {
+      title.addEventListener('focus', () => animate(1));
+      title.addEventListener('blur', () => { if (!entry.matches(':hover')) animate(0); });
+    }
     trigger.addEventListener('click', e => {
       if (e.pointerType === 'touch' || !matchMedia('(hover: hover)').matches) {
         pinned = !pinned;
@@ -79,7 +85,7 @@
       }
     });
     image.addEventListener('load', () => {
-      if (trigger.matches(':hover, :focus-visible') || pinned) animate(1);
+      if (entry.matches(':hover') || trigger.matches(':focus-visible') || (title && title.matches(':focus-visible')) || pinned) animate(1);
     });
   });
   document.querySelectorAll('.blog-share').forEach(button => {
