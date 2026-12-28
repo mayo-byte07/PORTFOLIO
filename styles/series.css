@@ -9,3 +9,14 @@
 .series-entry-title { font-weight: 500; }
 .series-entry:hover .series-entry-title, .series-entry:focus-visible .series-entry-title { text-decoration: underline; text-underline-offset: 3px; }
 .series-entry time { color: var(--text-muted); font-size: 14px; white-space: nowrap; }
+
+@media (max-width: 760px) {
+  .series-page { min-height: 0; padding-top: 24px; }
+  .series-breadcrumb { flex-wrap: wrap; gap: 6px; font-size: 14px; }
+  .series-page h1 { font-size: clamp(27px, 7.4vw, 33px); line-height: 1.18; }
+  .series-entry { display: grid; grid-template-columns: 60px minmax(0, 1fr); gap: 7px 10px; }
+  .series-entry img { grid-column: 1; grid-row: 1 / span 2; width: 60px; height: 46px; }
+  .series-entry-title { min-width: 0; line-height: 1.35; }
+  .series-entry .blog-leader { display: none; }
+  .series-entry time { white-space: normal; font-size: 12px; }
+}
